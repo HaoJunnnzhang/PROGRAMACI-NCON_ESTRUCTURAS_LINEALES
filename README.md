@@ -29,6 +29,14 @@ cmake --build build-cmake
 
 | Módulo | Implementa | Prueba | Estado |
 |---|---|---|---|
+| `Paquete` | Hao Jun | Pablo | Hecho |
+| `Cola` | Hao Jun | Pablo | Implementado; faltan pruebas de verdad |
+| `Pila` | Hao Jun | Pablo | Implementado; faltan pruebas de verdad |
+| `ListaContigua` | Hao Jun | Pablo | Implementado; faltan pruebas de verdad |
+| `ListaEnlazada` | Hao Jun (asignada a Pablo, ver PC-3) | Pablo | Implementado; falta revisión de Pablo y pruebas |
+| `Centro` + `main` | Los dos | Cada uno la parte del otro | Sin empezar |
+
+Documentación en `docs/`: plan (01), contrato (02), decisiones (03), defectos (04), peticiones de cambio (05), integración (07).
 
 ## Estructura
 - `src/` implementaciones y `main`
