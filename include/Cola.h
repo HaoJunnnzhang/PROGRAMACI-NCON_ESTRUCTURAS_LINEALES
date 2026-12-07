@@ -18,7 +18,7 @@ public:
 class Cola
 {
 private:
-    NodoCola* centinela;   
+    NodoCola* centinela_;   
     int tam_;
 public:
     Cola();

@@ -82,7 +82,7 @@ void Pila::intercambio(Pila& p) {
     std::swap(this->centinela_,p.centinela_);
     std::swap(this->tam_, p.tam_);
 }
-
+//nuevo anadir final
 void Pila::apilar(const Paquete& p) {
     NodoPila* nuevo=new NodoPila(p,nullptr,nullptr);
     NodoPila* utimo=this->centinela_->getAnterior();
@@ -92,9 +92,9 @@ void Pila::apilar(const Paquete& p) {
     this->centinela_->setAnterior(nuevo);
     this->tam_++;
 }
-
+//Lifo sacar utimo
 void Pila::desapilar() {
-    assert(this->vacia() == false && "Pila esta vacia")
+    assert(this->vacia() == false && "Pila esta vacia");
     NodoPila* utimo=this->centinela_->getAnterior();
     NodoPila* ante=utimo->getAnterior();
     ante->setSiguente(this->centinela_);
@@ -104,8 +104,8 @@ void Pila::desapilar() {
 }
 
 Paquete Pila::cima() const {
-    assert(!vacia());
-    return this->cima_->getPaquete();
+    assert(this->vacia() == false && "Pila esta vacia");
+    return this->centinela_->getAnterior()->getPaquete();  
 }
 
 bool Pila::vacia() const {
