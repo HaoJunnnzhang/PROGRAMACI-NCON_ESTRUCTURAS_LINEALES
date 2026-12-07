@@ -2,16 +2,19 @@
 #pragma once
 #include "Paquete.h"
 
-// Un nodo de la pila: un paquete y el puntero al anterior (el de debajo).
+// Un nodo de la pila: un paquete y punteros al anterior y al siguiente.
 class NodoPila
 {
 private:
     Paquete dato;
     NodoPila* anterior;
+    NodoPila* siguente;
 public:
-    NodoPila(const Paquete& d, NodoPila* ant);
+    NodoPila(const Paquete& d, NodoPila* ant,NodoPila* sig);
     Paquete getPaquete();
     NodoPila* getAnterior();
+    void setSiguente(NodoPila* sig);
+    NodoPila* getSiguente();
     void setAnterior(NodoPila* ant);
 };
 
@@ -20,7 +23,7 @@ public:
 class Pila
 {
 private:
-    NodoPila* cima_;   // el último que se metió
+    NodoPila* centinela_;   
     int tam_;
 public:
     Pila();
