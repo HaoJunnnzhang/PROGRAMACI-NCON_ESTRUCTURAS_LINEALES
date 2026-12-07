@@ -6,17 +6,19 @@ class NodoCola
 private:
     Paquete dato;
     NodoCola* siguente;
+    NodoCola* anterior;
 public:
-    NodoCola(const Paquete& d, NodoCola* sig);
+    NodoCola(const Paquete& d, NodoCola* sig,NodoCola* ante);
     Paquete getPaquete();
     NodoCola* getSiguiente();
+    NodoCola* getAnterior();
+    void setAnterior(NodoCola* ante);
     void setSiguiente(NodoCola* sig); 
 };
 class Cola
 {
 private:
-    NodoCola* primero_;   // por aquí se saca
-    NodoCola* ultimo_;    // por aquí se mete
+    NodoCola* centinela_;   
     int tam_;
 public:
     Cola();

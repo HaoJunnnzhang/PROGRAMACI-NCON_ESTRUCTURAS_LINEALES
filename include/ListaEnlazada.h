@@ -1,23 +1,31 @@
+//Haojunzhang y Pablo
 #pragma once
 #include <string>
 #include "Ruta.h"
 
+// Un nodo de la ruta: una parada y punteros al anterior y al siguiente.
 class NodoRuta
 {
 private:
     std::string parada;
-    NodoRuta* siguente;
+    NodoRuta* siguiente;
+    NodoRuta* anterior;
 public:
-    NodoRuta(const std::string& p, NodoRuta* sig);
+    NodoRuta(const std::string& p, NodoRuta* sig, NodoRuta* ant);
     std::string getParada();
     NodoRuta* getSiguiente();
+    NodoRuta* getAnterior();
     void setSiguiente(NodoRuta* sig);
+    void setAnterior(NodoRuta* ant);
 };
 
+// Ruta guardada en una lista circular doblemente enlazada con nodo centinela.
+// centinela_->getSiguiente() es la parada 0; centinela_->getAnterior() es la última.
+// Lista vacía: los dos punteros del centinela apuntan al propio centinela.
 class ListaEnlazada : public Ruta
 {
 private:
-    NodoRuta* primero_;
+    NodoRuta* centinela_;
     int tam_;
 public:
     ListaEnlazada();
