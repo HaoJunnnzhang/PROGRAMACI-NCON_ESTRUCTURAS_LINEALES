@@ -30,11 +30,11 @@ cmake --build build-cmake
 | Módulo | Implementa | Prueba | Estado |
 |---|---|---|---|
 | `Paquete` | Hao Jun | Pablo | Hecho |
-| `Cola` | Hao Jun | Pablo | Implementado; faltan pruebas de verdad |
-| `Pila` | Hao Jun | Pablo | Implementado; faltan pruebas de verdad |
-| `ListaContigua` | Hao Jun | Pablo | Implementado; faltan pruebas de verdad |
-| `ListaEnlazada` | Hao Jun (asignada a Pablo, ver PC-3) | Pablo | Implementado; falta revisión de Pablo y pruebas |
-| `Centro` + `main` | Los dos | Cada uno la parte del otro | Sin empezar |
+| `Cola` | Hao Jun | Pablo | Hecho (pruebas unitarias completadas por Pablo) |
+| `Pila` | Hao Jun | Pablo | Hecho (pruebas unitarias completadas por Pablo) |
+| `ListaContigua` | Hao Jun | Pablo | Hecho (pruebas unitarias completadas por Pablo) |
+| `ListaEnlazada` | Hao Jun (revisada por Pablo, PC-3) | Pablo | Hecho (revisada y con pruebas unitarias) |
+| `Centro` + `main` | Los dos | Cada uno la parte del otro | En curso (entrega, fallos, estado y cierre de día hechos por Pablo; falta ruta/carga y parser de `main`) |
 
 Documentación en `docs/`: plan (01), contrato (02), decisiones (03), defectos (04), peticiones de cambio (05), integración (07).
 
