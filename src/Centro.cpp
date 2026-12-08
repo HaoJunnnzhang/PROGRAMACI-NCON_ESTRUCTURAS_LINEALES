@@ -5,6 +5,7 @@
 #include <iostream>
 #include <cassert>
 
+
 Centro::Centro(bool enlazada){
     if(enlazada){
         this->ruta_ = new ListaEnlazada();
@@ -22,25 +23,150 @@ Centro::~Centro(){
 }
 
 // --- Parte de Hao Jun ---
-void Centro::furgoneta(int){
+void Centro::SetfurgonetaCapacidad(int kilos){
+   if (kilos <= 0) {
+        std::cout << "RECHAZADO: la capacidad tiene que ser mayor que 0"<<std::endl;
+        return;
+    }
+    if (kilos < this->kilos_cargados_) {
+        std::cout << "RECHAZADO: ya hay " << this->kilos_cargados_
+                  << " kg cargados, no se puede bajar la capacidad a " << kilos <<std::endl;
+        return;
+    }
+    this->capacidad_ = kilos;
+    std::cout << "FURGONETA: capacidad " << this->capacidad_ << " kg"<<std::endl;
 }
 
-void Centro::recibir(const std::string&, const std::string&, int){
+void Centro::recibir(const std::string&id, const std::string&parada, int kilos){
+         if (id == "" || parada == "" || kilos <= 0) {
+        std::cout<<"RECHAZADO: paquete con datos invalidos"<<std::endl;
+        return;
+    }
+    Paquete nuevo(id,parada,kilos);
+    this->cinta_.encolar(nuevo);
+    std::cout<<"RECIBIDO: paquete "<<id<<" para "<<parada
+     <<" ("<<kilos<<" kg). En cinta: "<<this->cinta_.tam()<<std::endl;
 }
 
-void Centro::fijarRuta(const std::string*, int){
+void Centro::fijarRuta(const std::string*parada, int n){
+   while (!this->ruta_->vacia()) {
+        this->ruta_->borrar(0);
+    }
+    for(int i=0;i<n;i++){
+        if(this->ruta_->posicion(parada[i])==-1){
+            this->ruta_->insertar(this->ruta_->tam(),parada[i]);
+        }else{
+            std::cout << "RECHAZADO: parada repetida " << parada[i] << ", se ignora" << std::endl;
+        }
+    }
+    std::cout << "RUTA fijada:";
+    for (int i = 0; i < this->ruta_->tam(); i++) {
+        std::cout << " " << this->ruta_->at(i);
+    }
+    std::cout << std::endl;
 }
 
-void Centro::insertar(const std::string&, int){
+void Centro::insertar(const std::string&parada, int i){
+    if (i < 0 || i > this->ruta_->tam()) {
+        std::cout << "RECHAZADO: no se puede insertar " << parada << " en la posicion " << i
+                  << " (la ruta tiene " << this->ruta_->tam() << " paradas)" << std::endl;
+        return;
+    }
+    if (this->ruta_->posicion(parada) != -1) {
+        std::cout << "RECHAZADO: la parada " << parada << " ya esta en la ruta" << std::endl;
+        return;
+    }
+
+    this->ruta_->insertar(i,parada);
+    std::cout << "INSERTADA: " << parada << " en la posicion " << i << std::endl;
+    if (!this->furgoneta_.vacia()) {
+        std::cout << "AVISO: la furgoneta ya esta cargada; los paquetes de " << parada
+                  << " se quedan en el almacen hasta la siguiente carga" << std::endl;
+    }
 }
 
-void Centro::anular(const std::string&){
+void Centro::anular(const std::string& parada){
+    int pos = this->ruta_->posicion(parada);
+    if(pos==-1){
+        std::cout<<"RECHAZADO: la parada "<<parada<<" no esta en la ruta"<<std::endl;
+        return;
+    }
+    this->ruta_->borrar(pos);
+    std::cout<<"ANULADA: "<<parada<<" (estaba en la posicion "<<pos<<")"<<std::endl;
+
 }
 
-void Centro::posicion(const std::string&) const{
+void Centro::posicion(const std::string&parada) const{
+    int pos=this->ruta_->posicion(parada);
+    if(pos==-1){
+         std::cout<<"RECHAZADO: la parada "<<parada<<" no esta en la ruta"<<std::endl;
+        return;
+    }
+    std::cout<<"POSICION: "<<parada<<" esta en la posicion "<<pos
+             <<" de "<<this->ruta_->tam()<<std::endl;
+
 }
 
 void Centro::cargar(){
+    if (this->capacidad_ == 0) {
+        std::cout << "RECHAZADO: no hay furgoneta (falta FURGONETA)" << std::endl;
+        return;
+    }
+    if (this->ruta_->vacia()) {
+        std::cout << "RECHAZADO: no hay ruta (falta RUTA)" << std::endl;
+        return;
+    }
+     if (!this->furgoneta_.vacia()) {
+        std::cout << "RECHAZADO: la furgoneta ya esta cargada" << std::endl;
+        return;
+     }
+     // Paso 1: elegir que paquetes suben (primero reentregas, luego cinta)
+    Cola elegidos;
+    int kilos = 0;
+    Cola quedanReentregas;
+    while (!this->reentregas_.vacia()) {
+        Paquete p = this->reentregas_.frente();
+        this->reentregas_.desencolar();
+        if (this->ruta_->posicion(p.parada()) != -1 && kilos + p.kilos() <= this->capacidad_) {
+            elegidos.encolar(p);
+            kilos = kilos + p.kilos();
+        } else {
+            quedanReentregas.encolar(p);
+        }
+    }
+    Cola quedanCinta;
+    while (!this->cinta_.vacia()) {
+        Paquete p = this->cinta_.frente();
+        this->cinta_.desencolar();
+        if (this->ruta_->posicion(p.parada()) != -1 && kilos + p.kilos() <= this->capacidad_) {
+            elegidos.encolar(p);
+            kilos = kilos + p.kilos();
+        } else {
+            quedanCinta.encolar(p);
+        }
+    }
+    this->reentregas_.intercambio(quedanReentregas);
+    this->cinta_.intercambio(quedanCinta);
+    for (int pos = this->ruta_->tam() - 1; pos >= 0; pos = pos - 1) {   
+    std::string parada = this->ruta_->at(pos);                    
+    int n = elegidos.tam();
+    for (int k = 0; k < n; k = k + 1) {                             
+        Paquete p = elegidos.frente();
+        elegidos.desencolar();                                     
+        if (p.parada() == parada) {
+            this->furgoneta_.apilar(p);                             
+            std::cout << "CARGADO: " << p.id() << " -> " << parada << std::endl;
+        } else {
+            elegidos.encolar(p);                                   
+        }
+    }
+}
+ this->kilos_cargados_ = kilos;
+    std::cout << "CARGA terminada: " << this->furgoneta_.tam() << " paquetes, "
+              << this->kilos_cargados_ << "/" << this->capacidad_ << " kg. Quedan en almacen: "
+              << this->cinta_.tam() + this->reentregas_.tam() << std::endl;
+
+
 }
 
 // --- Parte de Pablo (entrega, fallos, estado y cierre de dia) ---
@@ -120,7 +246,7 @@ void Centro::cerrarDia(){
         this->fallados_ = this->fallados_ + 1;
         sinRepartirEnFurgoneta = sinRepartirEnFurgoneta + 1;
     }
-    int sinCargar = this->cinta_.tam() + this->reentregas_.tam() - sinRepartirEnFurgoneta;
+   int sinCargar = this->cinta_.tam() + this->reentregas_.tam() - this->fallados_;
     std::cout << "=== CIERRE DE DIA ===\n"
               << "Entregados: " << this->entregados_ << "\n"
               << "Fallados (a reentregas): " << this->fallados_ << "\n"

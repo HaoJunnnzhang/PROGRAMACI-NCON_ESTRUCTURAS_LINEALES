@@ -16,3 +16,8 @@ Cambios en `include/` después de congelar el contrato (E1, 05/11).
 - **Qué cambia:** la parte privada. `NodoRuta` gana `anterior` con `getAnterior`/`setAnterior` (y se corrige `siguente` → `siguiente`); su constructor pasa a `(parada, siguiente, anterior)`. `ListaEnlazada` sustituye `primero_` por `centinela_`.
 - **Por qué no se vio antes:** con una lista simple, insertar y borrar en la posición 0 eran un caso especial que no habíamos previsto en E1.
 - **A quién afecta:** a Pablo, responsable del módulo (tiene que revisarlo y aceptarlo). La interfaz pública (la de `Ruta`) no cambia, así que `Centro` no se ve afectado.
+## PC-4 · `Centro.h` — 08/12 — Hao Jun
+- **Qué cambia:** `void furgoneta(int kilos)` pasa a llamarse `void SetfurgonetaCapacidad(int kilos)`. Mismo parámetro y mismo comportamiento.
+- **Por qué no se vio antes:** el nombre `furgoneta` coincide con el atributo `furgoneta_` (la `Pila`) y al implementar se confundían; el nuevo nombre dice que solo fija la capacidad.
+- **A quién afecta:** a `main` (aún sin implementar). Pablo no lo usa en su parte ni en `test_centro.cpp`.
+

@@ -28,7 +28,7 @@ public:
     ~Centro();
 
     // Pre: kilos > 0
-    void furgoneta(int kilos);                                                // FURGONETA
+    void SetfurgonetaCapacidad(int kilos);                                                // FURGONETA
     // Pre: kilos > 0
     void recibir(const std::string& id, const std::string& parada, int kilos); // RECIBIR
     void fijarRuta(const std::string* paradas, int n);                       // RUTA
