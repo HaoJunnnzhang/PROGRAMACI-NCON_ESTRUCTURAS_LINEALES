@@ -147,6 +147,24 @@ void Centro::cargar(){
     }
     this->reentregas_.intercambio(quedanReentregas);
     this->cinta_.intercambio(quedanCinta);
+    for (int pos = this->ruta_->tam() - 1; pos >= 0; pos = pos - 1) {   
+    std::string parada = this->ruta_->at(pos);                    
+    int n = elegidos.tam();
+    for (int k = 0; k < n; k = k + 1) {                             
+        Paquete p = elegidos.frente();
+        elegidos.desencolar();                                     
+        if (p.parada() == parada) {
+            this->furgoneta_.apilar(p);                             
+            std::cout << "CARGADO: " << p.id() << " -> " << parada << std::endl;
+        } else {
+            elegidos.encolar(p);                                   
+        }
+    }
+}
+ this->kilos_cargados_ = kilos;
+    std::cout << "CARGA terminada: " << this->furgoneta_.tam() << " paquetes, "
+              << this->kilos_cargados_ << "/" << this->capacidad_ << " kg. Quedan en almacen: "
+              << this->cinta_.tam() + this->reentregas_.tam() << std::endl;
 
 
 }

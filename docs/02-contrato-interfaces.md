@@ -86,7 +86,7 @@ Contiene `Cola cinta_`, `Cola reentregas_`, `Pila furgoneta_`, `Ruta* ruta_`. Po
 | Función | Orden | Pre |
 |---|---|---|
 | `Centro(bool enlazada)` | elige `ListaEnlazada` (true) o `ListaContigua` (false) | — |
-| `void furgoneta(int kilos)` | `FURGONETA` | `kilos > 0` |
+| `void SetfurgonetaCapacidad(int kilos)` | `FURGONETA` | `kilos > 0` |
 | `void recibir(id, parada, kilos)` | `RECIBIR` | `kilos > 0` |
 | `void fijarRuta(const std::string* paradas, int n)` | `RUTA` | `n >= 0` |
 | `void insertar(parada, posicion)` | `INSERTAR` | posición inválida → se rechaza con mensaje |
