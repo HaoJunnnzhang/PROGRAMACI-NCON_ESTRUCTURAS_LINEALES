@@ -246,7 +246,7 @@ void Centro::cerrarDia(){
         this->fallados_ = this->fallados_ + 1;
         sinRepartirEnFurgoneta = sinRepartirEnFurgoneta + 1;
     }
-    int sinCargar = this->cinta_.tam() + this->reentregas_.tam() - sinRepartirEnFurgoneta;
+   int sinCargar = this->cinta_.tam() + this->reentregas_.tam() - this->fallados_;
     std::cout << "=== CIERRE DE DIA ===\n"
               << "Entregados: " << this->entregados_ << "\n"
               << "Fallados (a reentregas): " << this->fallados_ << "\n"
