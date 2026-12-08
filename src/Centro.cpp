@@ -4,7 +4,7 @@
 #include "ListaEnlazada.h"
 #include <iostream>
 #include <cassert>
-#include<print>
+
 
 Centro::Centro(bool enlazada){
     if(enlazada){
