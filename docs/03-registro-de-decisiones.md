@@ -11,3 +11,5 @@ Una línea por decisión: fecha — quién: qué se decidió y por qué.
 - 07/12 — Hao Jun: `Pila` pasa a lista circular doble con centinela, por uniformidad con `Cola`. La cima es `centinela_->getAnterior()`: `apilar`, `desapilar` y `cima` trabajan todos por ese extremo.
 - 07/12 — Hao Jun: `ListaContigua` empieza con capacidad 2 y duplica al llenarse (`crecer()`); `borrar` no limpia la última casilla, basta con bajar `tam_`.
 - 07/12 — Hao Jun: `ListaEnlazada` pasa a lista circular doble con centinela: insertar o borrar en la posición 0 no es un caso especial (el nodo anterior es el centinela). Pendiente de revisión por Pablo, que es quien la tenía asignada.
+- 08/12 — Pablo: revisada y aceptada `ListaEnlazada` con lista circular doble y nodo centinela (PC-3).
+- 08/12 — Pablo: en `cerrarDia()`, si quedan paquetes sin repartir dentro de `furgoneta_`, se descargan y pasan a `reentregas_` (contando como fallados del día) para no perder mercancía; en `nuevoDia()` se ponen a cero los contadores diarios (`entregados_`, `fallados_`, `kilos_cargados_`) conservando `reentregas_` y `cinta_`.
